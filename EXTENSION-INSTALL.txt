@@ -1,0 +1,87 @@
+SS Download Manager (SSDM) — Browser Extension Install Guide
+=============================================================
+The extension adds a floating "Download with SSDM" button on web videos
+(including YouTube and Facebook), right-click download menus, and a popup
+listing media found on the page. It talks only to the SSDM app on your
+own PC (127.0.0.1). Keep SS Download Manager running while you browse.
+
+Before you start: unzip SSDM-v1.0.0-win-x64.zip and remember where the
+"browser-extension" folder is. You will select that folder below.
+
+
+GOOGLE CHROME
+-------------
+1. Open Chrome and type this in the address bar, then press Enter:
+       chrome://extensions
+2. Turn ON "Developer mode" (switch at the top-right corner).
+3. Click "Load unpacked" (top-left).
+4. Select the "browser-extension" folder and click "Select Folder".
+5. You should now see "SS Download Manager (SSDM)" in the list.
+   Click the puzzle-piece icon in Chrome's toolbar and pin SSDM.
+6. Open SS Download Manager (SSDM.exe), then play any web video and
+   hover over it — the blue "Download with SSDM" button appears.
+
+
+MICROSOFT EDGE
+--------------
+1. Open Edge and type this in the address bar, then press Enter:
+       edge://extensions
+2. Turn ON "Developer mode" (switch on the left side).
+3. Click "Load unpacked".
+4. Select the "browser-extension" folder and click "Select Folder".
+5. You should now see "SS Download Manager (SSDM)" in the list.
+   Pin it from the toolbar's puzzle-piece / extensions menu.
+6. Open SS Download Manager (SSDM.exe), then hover a web video to see
+   the download button.
+
+
+MOZILLA FIREFOX
+---------------
+Firefox uses the same extension code with a Firefox manifest file.
+1. Inside the "browser-extension" folder, rename:
+       manifest.json          ->  manifest.chrome.json
+       manifest.firefox.json  ->  manifest.json
+2. Open Firefox and type this in the address bar, then press Enter:
+       about:debugging#/runtime/this-firefox
+3. Click "Load Temporary Add-on…".
+4. Open the "browser-extension" folder and select "manifest.json".
+5. SSDM appears in the toolbar. Note: Firefox removes temporary add-ons
+   when it closes, so repeat steps 2–4 after restarting Firefox.
+   (A signed permanent Firefox version is planned.)
+
+
+TEST IT
+-------
+Open browser-extension/test-video-page.html in your browser, hover the
+video, and click "Download with SSDM". You can also right-click any
+download link and choose "Download with SSDM", or click the SSDM toolbar
+icon to see media detected on the page and choose a quality.
+
+If the button says the SSDM app is not running, start SSDM.exe first and
+make sure Options -> Browser & Capture -> "Enable browser extension
+integration" is on.
+
+Note: downloading from some websites may conflict with those sites'
+terms of service. You are responsible for respecting copyright and
+site terms. DRM-protected services (Netflix, Prime Video, Disney+,
+Spotify, etc.) cannot be downloaded.
+
+
+বাংলা সংক্ষেপ (Bengali summary)
+--------------------------------
+1. প্রথমে SSDM-এর zip ফাইলটি unzip করুন এবং "browser-extension"
+   ফোল্ডারটি কোথায় আছে মনে রাখুন। SSDM.exe চালু রাখুন।
+2. Chrome: address bar-এ chrome://extensions লিখুন → ডানদিকের
+   "Developer mode" ON করুন → "Load unpacked" চাপুন →
+   "browser-extension" ফোল্ডারটি select করুন।
+3. Edge: address bar-এ edge://extensions লিখুন → বামদিকের
+   "Developer mode" ON করুন → "Load unpacked" চাপুন →
+   ফোল্ডারটি select করুন।
+4. Firefox: ফোল্ডারের ভিতরে manifest.firefox.json ফাইলটির নাম
+   বদলে manifest.json করুন → address bar-এ
+   about:debugging#/runtime/this-firefox লিখুন →
+   "Load Temporary Add-on…" চাপুন → manifest.json select করুন।
+   (Firefox বন্ধ করলে আবার করতে হবে।)
+5. এখন YouTube/Facebook বা যেকোনো ওয়েবসাইটে ভিডিও চালিয়ে
+   ভিডিওর উপর mouse নিলেই "Download with SSDM" বাটন আসবে।
+   বাটনে ক্লিক করে quality বেছে নিলেই ডাউনলোড শুরু হবে।

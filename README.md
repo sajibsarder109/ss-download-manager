@@ -95,3 +95,10 @@ Layout:
 - `src/SSDM.App/` — Avalonia UI (Windows EXE).
 - `browser-extension/` — Chrome/Edge/Firefox extension (MV3).
 - `tests/SSDM.EngineTest/` — automated engine/listener checks.
+
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+SSDM releases are built from this public repository. Only the project maintainer (Sajib Sarder, GitHub: sajibsarder109) can approve releases for signing.

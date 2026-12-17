@@ -1,0 +1,144 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:SSDM.App"
+        x:Class="SSDM.App.MainWindow"
+        Title="SS Download Manager"
+        Width="1120" Height="680" MinWidth="860" MinHeight="500"
+        Icon="/Assets/ssdm.png">
+    <DockPanel>
+        <!-- Menu -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="Add URL…" Name="MenuAddUrl" />
+                <MenuItem Header="Batch Download…" Name="MenuBatch" />
+                <MenuItem Header="Site Grabber…" Name="MenuGrabber" />
+                <Separator />
+                <MenuItem Header="Import URLs from File…" Name="MenuImport" />
+                <MenuItem Header="Export Download List…" Name="MenuExport" />
+                <Separator />
+                <MenuItem Header="Exit" Name="MenuExit" />
+            </MenuItem>
+            <MenuItem Header="_Downloads">
+                <MenuItem Header="Resume" Name="MenuResume" />
+                <MenuItem Header="Pause" Name="MenuPause" />
+                <MenuItem Header="Resume All" Name="MenuResumeAll" />
+                <MenuItem Header="Pause All" Name="MenuPauseAll" />
+                <Separator />
+                <MenuItem Header="Move Up in Queue" Name="MenuMoveUp" />
+                <MenuItem Header="Move Down in Queue" Name="MenuMoveDown" />
+                <MenuItem Header="Properties…" Name="MenuProperties" />
+                <MenuItem Header="Re-download" Name="MenuRedownload" />
+                <MenuItem Header="Refresh Download Address…" Name="MenuRefreshAddress" />
+            </MenuItem>
+            <MenuItem Header="_Queues">
+                <MenuItem Header="Queues &amp; Scheduler…" Name="MenuQueues" />
+                <MenuItem Header="Start Main Queue" Name="MenuStartQueue" />
+                <MenuItem Header="Stop Main Queue" Name="MenuStopQueue" />
+            </MenuItem>
+            <MenuItem Header="_Tools">
+                <MenuItem Header="Options…" Name="MenuOptions" />
+                <MenuItem Header="Custom Categories…" Name="MenuCategories" />
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="Check for Updates" Name="MenuUpdate" />
+                <MenuItem Header="About SSDM" Name="MenuAbout" />
+            </MenuItem>
+        </Menu>
+
+        <!-- Toolbar -->
+        <Border DockPanel.Dock="Top" Padding="8,6" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+            <Grid ColumnDefinitions="Auto,*,280">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Button Name="BtnAdd" Content="＋ Add URL" FontWeight="SemiBold" />
+                    <Button Name="BtnResume" Content="▶ Resume" />
+                    <Button Name="BtnPause" Content="⏸ Pause" />
+                    <Button Name="BtnDelete" Content="🗑 Delete" />
+                    <Button Name="BtnOptions" Content="⚙ Options" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Name="BrandText" Text="SS Download Manager"
+                           FontWeight="Bold" FontSize="15" VerticalAlignment="Center"
+                           HorizontalAlignment="Center" />
+                <TextBox Grid.Column="2" Name="SearchBox" Watermark="Search downloads…" />
+            </Grid>
+        </Border>
+
+        <!-- Status bar -->
+        <Border DockPanel.Dock="Bottom" Padding="10,5" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Name="StatusText" Text="Ready" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Name="StatsText" Text="" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <!-- Bandwidth graph -->
+        <Border DockPanel.Dock="Bottom" Height="64" Margin="0">
+            <Grid ColumnDefinitions="*,Auto">
+                <local:SpeedGraph Name="Graph" />
+                <TextBlock Grid.Column="1" Name="GraphLabel" Text="Bandwidth"
+                           Margin="8,4" VerticalAlignment="Top" FontSize="11" Opacity="0.7" />
+            </Grid>
+        </Border>
+
+        <!-- Body -->
+        <Grid ColumnDefinitions="220,4,*">
+            <Border Background="#16222E">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Categories" Foreground="#9FB3C8"
+                               FontWeight="SemiBold" Margin="14,12,14,6" />
+                    <ListBox Name="CategoryList" Background="Transparent" BorderThickness="0"
+                             Foreground="White" Margin="6,0" />
+                </DockPanel>
+            </Border>
+            <GridSplitter Grid.Column="1" ResizeDirection="Columns" />
+            <DockPanel Grid.Column="2">
+                <!-- Column headers -->
+                <Grid DockPanel.Dock="Top" Margin="10,8,10,4"
+                      ColumnDefinitions="2.2*,90,150,90,110,130">
+                    <TextBlock Text="File Name" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="1" Text="Size" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="2" Text="Status" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="3" Text="Time Left" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="4" Text="Transfer Rate" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="5" Text="Last Try Date" FontWeight="SemiBold" />
+                </Grid>
+                <ListBox Name="DownloadList" Margin="6,0,6,6" SelectionMode="Single">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="4,3">
+                                <Grid ColumnDefinitions="2.2*,90,150,90,110,130">
+                                    <TextBlock Text="{Binding FileName}" TextTrimming="CharacterEllipsis"
+                                               FontWeight="SemiBold" />
+                                    <TextBlock Grid.Column="1" Text="{Binding SizeText}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding StatusText}"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="3" Text="{Binding TimeLeftText}" />
+                                    <TextBlock Grid.Column="4" Text="{Binding SpeedText}" />
+                                    <TextBlock Grid.Column="5" Text="{Binding LastTryText}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,3,0,0">
+                                    <ProgressBar Minimum="0" Maximum="100"
+                                                 Value="{Binding ProgressPercent}" Height="7" />
+                                    <TextBlock Grid.Column="1" Text="{Binding ProgressText}"
+                                               FontSize="11" Opacity="0.75" Margin="10,0,0,0" />
+                                </Grid>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="Open" Name="CtxOpen" />
+                            <MenuItem Header="Open Folder" Name="CtxOpenFolder" />
+                            <Separator />
+                            <MenuItem Header="Resume" Name="CtxResume" />
+                            <MenuItem Header="Pause" Name="CtxPause" />
+                            <MenuItem Header="Properties…" Name="CtxProperties" />
+                            <Separator />
+                            <MenuItem Header="Remove from List" Name="CtxRemove" />
+                            <MenuItem Header="Delete File" Name="CtxDeleteFile" />
+                        </ContextMenu>
+                    </ListBox.ContextMenu>
+                </ListBox>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</Window>

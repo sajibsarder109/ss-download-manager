@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SS Download Manager</title>
+<style>
+  body { width: 330px; margin: 0; font: 13px system-ui, sans-serif; background: #101a24; color: #eef4f8; }
+  header { padding: 14px 16px 8px; }
+  h1 { font-size: 15px; margin: 0; }
+  .sub { opacity: .75; margin-top: 2px; }
+  #status { margin: 8px 16px; padding: 8px 10px; border-radius: 8px; background: #1b2c3d; }
+  #status.ok { background: #123b2e; }
+  #status.bad { background: #4a2323; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; margin: 14px 16px 6px; }
+  #streams { padding: 0 10px; }
+  .stream { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            background: #1b2c3d; border-radius: 8px; padding: 8px 10px; margin: 4px 0; }
+  .stream span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button.dl { border: none; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+              background: linear-gradient(135deg,#0096aa,#005adc); color: #fff; font-weight: 600; }
+  .toggles { padding: 6px 16px 16px; }
+  label { display: flex; gap: 8px; align-items: center; padding: 5px 0; cursor: pointer; }
+  .empty { padding: 4px 16px; opacity: .75; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SS Download Manager</h1>
+  <div class="sub">Free forever — no serial key, no trial.</div>
+</header>
+<div id="status">Checking SSDM app…</div>
+<h2>Media on this page</h2>
+<div id="streams"><div class="empty">Looking for videos and files…</div></div>
+<div class="toggles">
+  <label><input type="checkbox" id="showButton"> Show download button on web videos</label>
+  <label><input type="checkbox" id="disableSite"> Don't capture on this site</label>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
